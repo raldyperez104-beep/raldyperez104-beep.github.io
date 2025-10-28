@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ralph Visualz | Edición de Video Profesional</title>
+  <meta name="description" content="Portafolio profesional de edición de video. Ritmo, estética, storytelling y color grading cinematográfico.">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vino-oscuro: #1A0000;
+      --vino-profundo: #2E0000;
+      --vino-brillo: #4A0000;
+      --rojo-intenso: #E00000;
+      --crema: #F8EED2;
+      --text-dim: rgba(255,255,255,0.55);
+      --text-soft: rgba(255,255,255,0.7);
+      --text-strong: rgba(255,255,255,0.9);
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: 'Inter', system-ui, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .title-font {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: .03em;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      font-weight: 500;
+    }
+
+    /* ===== FONDO ANIMADO ===== */
+    .bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 40%,
+        rgba(46,0,0,0.5) 0%,
+        rgba(20,0,0,0.4) 35%,
+        rgba(0,0,0,0.8) 70%,
+        rgba(0,0,0,1) 100%
+      );
+      box-shadow:
+        inset 0 0 200px 100px rgba(0,0,0,0.9),
+        inset 0 0 400px 200px rgba(0,0,0,0.7);
+    }
+
+    .bg-soft-glow {
+      position: absolute;
+      width: 180vw;
+      height: 180vh;
+      left: -40vw;
+      top: -40vh;
+      background: radial-gradient(
+        circle at 30% 30%,
+        rgba(128,0,0,0.22) 0%,
+        rgba(30,0,0,0.0) 60%
+      );
+      filter: blur(120px);
+      opacity: .6;
+      animation: breathe 18s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes breathe {
+      0%   { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); }
+      50%  { transform: translate3d(-5%, 4%, 0) scale(1.07) rotate(10deg); }
+      100% { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); }
+    }
+
+    .bg-soft-glow-2 {
+      position: absolute;
+      width: 200vw;
+      height: 200vh;
+      left: -60vw;
+      top: -60vh;
+      background: radial-gradient(
+        circle at 70% 60%,
+        rgba(74,0,0,0.18) 0%,
+        rgba(10,0,0,0.0) 60%
+      );
+      filter: blur(180px);
+      opacity: .4;
+      animation: breathe2 26s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes breathe2 {
+      0%   { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); }
+      50%  { transform: translate3d(6%, -4%, 0) scale(1.12) rotate(-12deg); }
+      100% { transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar-blur {
+      background-color: rgba(0,0,0,0.4);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid rgba(224,0,0,0.25);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50; /* NAV SIEMPRE ARRIBA */
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,.6);
+      transition: color .2s;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    .nav-link:hover {
+      color: var(--crema);
+    }
+
+    .btn-primary {
+      background-color: var(--crema);
+      color: #000;
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 0.75rem 1rem;
+      line-height: 1.2;
+      border-radius: 0.75rem;
+      box-shadow:
+        0 20px 40px rgba(248,238,210,0.15),
+        0 0 30px rgba(153,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: all .2s;
+    }
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      box-shadow:
+        0 30px 60px rgba(248,238,210,0.22),
+        0 0 40px rgba(224,0,0,0.4);
+    }
+
+    /* ===== CLIENT CARDS ===== */
+    .client-card {
+      position: relative;
+      border-radius: 1rem;
+      background: rgba(10,10,12,0.32);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(224,0,0,0.18);
+      box-shadow:
+        0 60px 160px rgba(0,0,0,0.9),
+        0 0 30px rgba(64,0,0,0.4);
+      padding: 2rem 1.5rem 1.5rem;
+      transition: all .28s ease;
+    }
+    .client-card:hover {
+      transform: scale(1.03);
+      border-color: rgba(224,0,0,0.4);
+      box-shadow:
+        0 60px 160px rgba(0,0,0,1),
+        0 0 60px rgba(224,0,0,0.4);
+    }
+
+    .client-avatar-ring {
+      width: 7rem;
+      height: 7rem;
+      border-radius: 9999px;
+      border: 4px solid rgba(224,0,0,0.6);
+      background-color: #1a1a1a;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .28s ease;
+    }
+    .client-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.1);
+    }
+    .client-card:hover .client-avatar-ring {
+      border-color: rgba(224,0,0,0.8);
+      box-shadow:
+        0 0 30px rgba(224,0,0,0.5),
+        0 0 50px rgba(153,0,0,0.5);
+    }
+
+    .client-divider {
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ===== GENERIC GLASS CARD ===== */
+    .card {
+      background: rgba(10,10,12,0.32);
+      border: 1px solid rgba(224,0,0,0.18);
+      border-radius: 1rem;
+      padding: 1.25rem 1.25rem 1rem;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 30px rgba(64,0,0,0.4);
+      transition: all .28s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      border-color: rgba(224,0,0,0.4);
+      box-shadow:
+        0 40px 120px rgba(0,0,0,1),
+        0 0 60px rgba(224,0,0,0.4);
+    }
+
+    /* ===== CONTACT GRID ===== */
+    .contact-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media(min-width:768px){
+      .contact-grid {
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+
+    .contact-card {
+      position: relative;
+      border-radius: 0.75rem;
+      background: rgba(10,10,12,0.32);
+      border: 1px solid rgba(224,0,0,0.18);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 30px rgba(64,0,0,0.4),
+        0 0 100px rgba(224,0,0,0.18);
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+      transition: all .28s ease;
+    }
+    .contact-card:hover {
+      transform: scale(1.03);
+      border-color: rgba(224,0,0,0.4);
+      box-shadow:
+        0 60px 160px rgba(0,0,0,1),
+        0 0 60px rgba(224,0,0,0.4);
+    }
+
+    .contact-icon-wrap {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.75rem;
+      background: radial-gradient(circle at 30% 30%, rgba(224,0,0,0.4) 0%, rgba(0,0,0,0) 60%),
+                  linear-gradient(90deg,#4A0000 0%,#1A0000 100%);
+      border:1px solid rgba(224,0,0,0.4);
+      box-shadow:
+        0 25px 60px rgba(0,0,0,1),
+        0 0 30px rgba(224,0,0,0.4);
+      color: var(--crema);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.25rem;
+      font-weight:500;
+      margin:0 auto 1rem auto;
+    }
+
+    /* ===== PANEL SIMPLE ===== */
+    .panel {
+      background-color: rgba(10,10,12,0.32);
+      border: 1px solid rgba(224,0,0,0.18);
+      border-radius: 0.75rem;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 30px rgba(64,0,0,0.4);
+    }
+
+    footer.footer-blur {
+      background-color: rgba(0,0,0,0.4);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-top: 1px solid rgba(224,0,0,0.25);
+      box-shadow:
+        0 -30px 80px rgba(0,0,0,1),
+        0 0 40px rgba(64,0,0,0.5);
+    }
+
+    /* ===== TESTIMONIOS ===== */
+    .testimonial-card {
+      position: relative;
+      border-radius: 1rem;
+      background: radial-gradient(circle at 20% 20%, rgba(40,40,40,0.35) 0%, rgba(15,15,15,0.2) 60%);
+      background-color: rgba(20,20,20,0.25);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(224,0,0,0.22);
+      box-shadow:
+        0 60px 160px rgba(0,0,0,1),
+        0 0 60px rgba(64,0,0,0.5),
+        0 0 100px rgba(224,0,0,0.18);
+      padding: 1.5rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      transition: all .28s ease;
+    }
+    .testimonial-card:hover {
+      transform: scale(1.03);
+      border-color: rgba(224,0,0,0.4);
+      box-shadow:
+        0 60px 160px rgba(0,0,0,1),
+        0 0 60px rgba(224,0,0,0.4);
+    }
+
+    .subs-pill {
+      background: rgba(224,0,0,0.12);
+      border: 1px solid rgba(224,0,0,0.4);
+      color: var(--crema);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 500;
+      padding: .4rem .5rem .45rem .5rem;
+      border-radius: .5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      white-space: nowrap;
+      text-shadow:
+        0 0 20px rgba(248,238,210,0.25),
+        0 0 40px rgba(0,0,0,1);
+    }
+
+    .subs-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--crema);
+      opacity: .8;
+    }
+
+    .avatar-circle {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(224,0,0,0.6);
+      background-color: #1a1a1a;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.1);
+    }
+
+    .stars-row {
+      font-size: 0.8rem;
+      line-height: 1;
+      color: #ff2a2a;
+      text-shadow:
+        0 0 10px rgba(255,0,0,0.6),
+        0 0 20px rgba(0,0,0,1);
+      font-weight: 600;
+    }
+
+    /* ===== SUBRAYADO ROJO TITULOS ===== */
+    .section-headline {
+      position: relative;
+      display: inline-block;
+      text-align: center;
+    }
+    .headline-bar-red {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -0.6rem;
+      height: 4px;
+      width: 220px;
+      border-radius: 999px;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255,0,0,1) 0%,
+        rgba(255,0,0,0.55) 40%,
+        rgba(255,0,0,0.15) 70%,
+        rgba(255,0,0,0) 80%
+      );
+      box-shadow:
+        0 0 12px rgba(255,0,0,0.6),
+        0 0 24px rgba(255,0,0,0.3),
+        0 0 48px rgba(0,0,0,1);
+      filter: blur(0.3px);
+    }
+
+    /* ===== TARJETAS PORTFOLIO (LARGO Y CORTO) ===== */
+    .portfolio-card {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: visible; /* <-- dejamos que haga scale sin corte */
+      border: 1px solid rgba(224,0,0,0.18);
+      background: rgba(10,10,12,0.32);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.9),
+        0 0 30px rgba(64,0,0,0.4);
+      transition: all .25s ease;
+      display: flex;
+      flex-direction: column;
+      min-width: 260px;
+      max-width: 320px;
+    }
+    @media(min-width:768px){
+      .portfolio-card{
+        min-width: 300px;
+      }
+    }
+    .portfolio-card:hover {
+      transform: scale(1.03); /* scale bajado */
+      border-color: rgba(224,0,0,0.4);
+      box-shadow:
+        0 40px 120px rgba(0,0,0,1),
+        0 0 60px rgba(224,0,0,0.4);
+      z-index: 40; /* debajo de navbar z-50 */
+    }
+
+    .portfolio-dot {
+      position: absolute;
+      top: .75rem;
+      right: .75rem;
+      width: .65rem;
+      height: .65rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,0,0,1) 0%, rgba(255,0,0,0.4) 60%, rgba(0,0,0,0) 70%);
+      box-shadow:
+        0 0 8px rgba(255,0,0,0.8),
+        0 0 20px rgba(255,0,0,0.5),
+        0 0 40px rgba(0,0,0,1);
+      z-index: 2;
+    }
+
+    .portfolio-bottom {
+      background: radial-gradient(circle at 0% 0%, rgba(50,0,0,0.4) 0%, rgba(15,15,15,0) 60%),
+                  linear-gradient(to bottom right, rgba(20,0,0,0.5), rgba(0,0,0,0.4));
+      padding: 1.25rem 1.25rem 1.5rem;
+      border-bottom-left-radius: .75rem;
+      border-bottom-right-radius: .75rem;
+    }
+
+   /* ===== CARRUSEL FORMATO CORTO (fixed) ===== */
+.shorts-carousel-wrapper {
+  position: relative;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+/* Fades laterales para que no se vea el corte duro */
+.shorts-fade-left,
+.shorts-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.shorts-fade-left {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0) 80%
+  );
+  /* leve glow rojo interior para que amarre con el look vino */
+  box-shadow:
+    20px 0 60px rgba(224,0,0,0.3),
+    40px 0 120px rgba(224,0,0,0.15);
+}
+
+.shorts-fade-right {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0,0,0,1) 0%,
+    rgba(0,0,0,0) 80%
+  );
+  box-shadow:
+    -20px 0 60px rgba(224,0,0,0.3),
+    -40px 0 120px rgba(224,0,0,0.15);
+}
+
+/* track scrolleable */
+.shorts-track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+  scrollbar-width: none;
+  /* IMPORTANTE:
+     dejamos que las cards respiren completo, sin recorte arriba.
+     nada de headers flotando encima */
+  align-items: flex-start;
+}
+.shorts-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* botones carrusel (rojo con glow) */
+.shorts-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all .18s;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(224,0,0,0.9) 0%,
+    rgba(128,0,0,0.6) 60%
+  );
+  border:1px solid rgba(224,0,0,0.8);
+
+  color: #fff; /* <-- flecha blanca */
+  box-shadow:
+    0 25px 60px rgba(0,0,0,1),
+    0 0 20px rgba(224,0,0,0.8),
+    0 0 40px rgba(224,0,0,0.6),
+    0 0 80px rgba(224,0,0,0.4);
+}
+
+.shorts-nav-btn:hover {
+  transform: translateY(-50%) scale(1.07);
+  box-shadow:
+    0 40px 120px rgba(0,0,0,1),
+    0 0 30px rgba(224,0,0,1),
+    0 0 60px rgba(224,0,0,0.8),
+    0 0 90px rgba(224,0,0,0.6);
+}
+
+.shorts-btn-left  { left: 0.5rem; }
+.shorts-btn-right { right: 0.5rem; }
+
+  </style>
+</head>
+
+<body class="antialiased text-white">
+
+  <!-- FONDO -->
+  <div class="bg-wrapper">
+    <div class="bg-soft-glow"></div>
+    <div class="bg-soft-glow-2"></div>
+  </div>
+
+  <main>
+
+    <!-- NAV -->
+    <header class="navbar-blur">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <!-- BRAND -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <img
+              src="RALPH VISUAL IV-14.png"
+              alt="Ralph Visualz icon"
+              class="w-full h-full object-contain select-none pointer-events-none"
+              style="filter: drop-shadow(0 0 12px rgba(248,238,210,0.4));"
+            />
+          </div>
+          <div class="h-8 flex items-center">
+            <img
+              src="RALPH VISUAL IV-04.png"
+              alt="Ralph Visualz"
+              class="h-full w-auto object-contain select-none pointer-events-none"
+              style="filter: drop-shadow(0 0 16px rgba(248,238,210,0.4));"
+            />
+          </div>
+        </div>
+
+        <nav class="hidden md:flex gap-8 items-center">
+          <a href="#inicio" class="nav-link">Inicio</a>
+          <a href="#clientes" class="nav-link">Clientes</a>
+          <a href="#servicios" class="nav-link">Servicios</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#testimonios" class="nav-link">Testimonios</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <a href="#contacto" class="btn-primary">
+          Contáctame
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="min-h-screen flex items-center pt-28 pb-16 relative">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+
+        <div class="max-w-xl">
+          <p class="section-label mb-4" style="color: rgba(248,238,210,0.6);">
+            Edición Profesional
+          </p>
+
+          <h1 class="title-font text-5xl sm:text-6xl font-semibold leading-[0.9] mb-4"
+              style="color: var(--crema); text-shadow:
+                0 0 30px rgba(248,238,210,0.2),
+                0 0 60px rgba(0,0,0,0.9);">
+            # Creo videos<br>
+            <span class="block text-[var(--crema)]"
+                  style="letter-spacing:0.02em; text-shadow:
+                    0 0 40px rgba(224,0,0,0.4),
+                    0 0 80px rgba(0,0,0,1);">
+              i m p a c t a n t e s
+            </span>
+          </h1>
+
+          <p class="text-base md:text-lg leading-relaxed mb-8"
+             style="color: var(--text-soft);">
+            Transformo ideas en contenido visual agresivo, limpio y con intención.
+            Videoclips, reels, ads y color grading cinematográfico.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#portfolio"
+              class="px-6 py-3 rounded-xl text-sm font-medium"
+              style="
+                background:
+                  radial-gradient(circle at 30% 30%, rgba(224,0,0,0.5) 0%, rgba(0,0,0,0) 60%),
+                  linear-gradient(90deg, #4A0000 0%, #1A0000 100%);
+                border:1px solid rgba(224,0,0,0.3);
+                box-shadow:
+                  0 25px 60px rgba(0,0,0,1),
+                  0 0 30px rgba(224,0,0,0.4);
+                font-weight:600;
+                color: var(--crema);
+              ">
+              Ver mi trabajo
+            </a>
+
+            <a href="#contacto" class="btn-primary text-center">
+              Reservar cupo
+            </a>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="relative rounded-xl overflow-hidden border aspect-video backdrop-blur-xl"
+               style="
+                 background-color: rgba(0,0,0,0.55);
+                 border-color: rgba(224,0,0,0.3);
+                 box-shadow:
+                   0 30px 80px rgba(0,0,0,1),
+                   0 0 40px rgba(64,0,0,0.5);
+               ">
+
+            <div class="w-full h-full">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/ID_DE_TU_VIDEO?autoplay=1&mute=1&loop=1&playlist=ID_DE_TU_VIDEO"
+                title="Showreel Ralph Visualz"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-sm"
+                 style="background:linear-gradient(to top,rgba(0,0,0,0.8) 0%,rgba(0,0,0,0) 70%);">
+              <p class="font-medium" style="color: var(--crema);">Showreel 2025</p>
+              <p class="text-[12px] leading-relaxed"
+                 style="color: var(--text-dim);">
+                Cortes, ritmo, color y motion seleccionados.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes" class="relative py-24 overflow-hidden"
+             style="border-top:1px solid rgba(224,0,0,0.25);">
+      <div class="relative max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+
+        <div class="section-headline mb-4">
+          <h2 class="title-font text-4xl sm:text-5xl font-semibold leading-[1]"
+              style="color: var(--crema); text-shadow:
+                0 0 30px rgba(248,238,210,0.2),
+                0 0 60px rgba(0,0,0,0.9);">
+            HE TRABAJADO CON
+          </h2>
+          <div class="headline-bar-red"></div>
+        </div>
+
+        <p class="text-[15px] leading-relaxed font-light max-w-3xl mb-16"
+           style="color: var(--text-soft);">
+          Colaborando con
+          <span class="relative font-semibold"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(224,0,0,0.4),
+                  0 0 40px rgba(0,0,0,1);">
+            <span class="underline decoration-[rgba(224,0,0,0.6)] underline-offset-[4px]">
+              creadores exitosos
+            </span>
+          </span>
+          para llevar su contenido al siguiente nivel
+        </p>
+
+        <!-- GRID DE CLIENTES -->
+        <div class="grid gap-8 lg:gap-10 md:grid-cols-2 lg:grid-cols-4 w-full">
+
+          <!-- Victor Heras -->
+          <div class="client-card flex flex-col items-center text-center min-w-[260px]">
+            <div class="mb-5 relative">
+              <div class="client-avatar-ring">
+                <img src="foto victor heras.png" alt="Victor Heras">
+              </div>
+            </div>
+
+            <p class="font-semibold text-[17px] mb-1 leading-tight"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              Victor Heras
+            </p>
+
+            <p class="font-semibold text-[18px] leading-none mb-1"
+               style="color: var(--rojo-intenso); text-shadow:
+                 0 0 16px rgba(224,0,0,0.45),
+                 0 0 32px rgba(0,0,0,1);">
+              97,6K
+            </p>
+
+            <p class="text-[13px] mb-6" style="color: var(--text-soft);">
+              Suscriptores
+            </p>
+
+            <div class="client-divider w-full my-4"></div>
+
+            <div class="flex items-center justify-center gap-2 text-[13px]"
+                 style="color: var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Cliente activo</span>
+            </div>
+          </div>
+
+          <!-- Liam Jacob -->
+          <div class="client-card flex flex-col items-center text-center min-w-[260px]">
+            <div class="mb-5 relative">
+              <div class="client-avatar-ring">
+                <img src="foto de perfil oficial.jpg" alt="Liam Jacob">
+              </div>
+            </div>
+
+            <p class="font-semibold text-[17px] mb-1 leading-tight"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              Liam Jacob
+            </p>
+
+            <p class="font-semibold text-[18px] leading-none mb-1"
+               style="color: var(--rojo-intenso); text-shadow:
+                 0 0 16px rgba(224,0,0,0.45),
+                 0 0 32px rgba(0,0,0,1);">
+              86,8K
+            </p>
+
+            <p class="text-[13px] mb-6" style="color: var(--text-soft);">
+              Suscriptores
+            </p>
+
+            <div class="client-divider w-full my-4"></div>
+
+            <div class="flex items-center justify-center gap-2 text-[13px]"
+                 style="color: var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Cliente activo</span>
+            </div>
+          </div>
+
+          <!-- Media10 -->
+          <div class="client-card flex flex-col items-center text-center min-w-[260px]">
+            <div class="mb-5 relative">
+              <div class="client-avatar-ring">
+                <img src="Media 10.jpg" alt="Media10">
+              </div>
+            </div>
+
+            <p class="font-semibold text-[17px] mb-1 leading-tight"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              Media10
+            </p>
+
+            <p class="font-semibold text-[18px] leading-none mb-1"
+               style="color: var(--rojo-intenso); text-shadow:
+                 0 0 16px rgba(224,0,0,0.45),
+                 0 0 32px rgba(0,0,0,1);">
+              10,6K
+            </p>
+
+            <p class="text-[13px] mb-6" style="color: var(--text-soft);">
+              Suscriptores
+            </p>
+
+            <div class="client-divider w-full my-4"></div>
+
+            <div class="flex items-center justify-center gap-2 text-[13px]"
+                 style="color: var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Cliente activo</span>
+            </div>
+          </div>
+
+          <!-- Carlos Delzo -->
+          <div class="client-card flex flex-col items-center text-center min-w-[260px]">
+            <div class="mb-5 relative">
+              <div class="client-avatar-ring">
+                <img src="Foto Carlos Delzo.png" alt="Carlos Delzo">
+              </div>
+            </div>
+
+            <p class="font-semibold text-[17px] mb-1 leading-tight"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              Carlos Delzo
+            </p>
+
+            <p class="font-semibold text-[18px] leading-none mb-1"
+               style="color: var(--rojo-intenso); text-shadow:
+                 0 0 16px rgba(224,0,0,0.45),
+                 0 0 32px rgba(0,0,0,1);">
+              15,8K
+            </p>
+
+            <p class="text-[13px] mb-6" style="color: var(--text-soft);">
+              Suscriptores
+            </p>
+
+            <div class="client-divider w-full my-4"></div>
+
+            <div class="flex items-center justify-center gap-2 text-[13px]"
+                 style="color: var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Cliente activo</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-20"
+             style="border-top:1px solid rgba(224,0,0,0.25);">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <p class="section-label mb-3" style="color: rgba(248,238,210,0.6);">
+              Servicios
+            </p>
+            <div class="section-headline mb-2 text-left">
+              <h2 class="title-font text-4xl font-semibold leading-[0.9]"
+                  style="color: var(--crema); text-shadow:
+                    0 0 30px rgba(248,238,210,0.2),
+                    0 0 60px rgba(0,0,0,0.9);">
+                Soluciones creativas<br>
+                <span class="block"
+                      style="color: var(--rojo-intenso); text-shadow:
+                        0 0 30px rgba(224,0,0,0.4),
+                        0 0 60px rgba(0,0,0,1);">
+                  para tu contenido
+                </span>
+              </h2>
+              <div class="headline-bar-red"></div>
+            </div>
+          </div>
+
+          <p class="text-sm md:text-base max-w-xl leading-relaxed"
+             style="color: var(--text-soft);">
+            Edición lista para publicar en Instagram, TikTok, Reels, YouTube Shorts, Ads y lanzamientos.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Edición Avanzada
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Montaje rítmico y narrativo. Corte final con pacing agresivo y cero relleno.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              Premiere Pro / Multicámara / Timeline compleja
+            </p>
+          </div>
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Motion Graphics
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Textos animados, lower thirds, efectos visuales y branding visual.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              After Effects / Subtítulos dinámicos con impacto
+            </p>
+          </div>
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Color Grading
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Look cinematográfico oscuro, contraste intenso y piel limpia.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              DaVinci Resolve / LUTs custom
+            </p>
+          </div>
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Reels / Shorts
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Contenido vertical optimizado para retención, conversión y scroll-stop.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              Subtítulos + call to action + ritmo agresivo
+            </p>
+          </div>
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Mini Docs / BTS
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Historias reales y behind the scenes que construyen marca personal y credibilidad.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              Storytelling / Entrevista / Trama emocional
+            </p>
+          </div>
+
+          <div class="card flex flex-col">
+            <h3 class="text-lg font-semibold leading-tight mb-2"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Workflow Pro
+            </h3>
+            <p class="text-sm leading-relaxed flex-1"
+               style="color: var(--text-soft);">
+              Organización del proyecto, export optimizado y entrega múltiple por plataforma.
+            </p>
+            <p class="text-[11px] mt-4 leading-relaxed"
+               style="color: var(--text-dim);">
+              Formatos para IG / Shorts / Ads
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="py-24"
+             style="border-top:1px solid rgba(224,0,0,0.25);">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <!-- PORTFOLIO HEADLINE -->
+        <div class="section-headline mb-10">
+          <h2 class="title-font text-4xl sm:text-5xl font-semibold leading-[1]"
+              style="color: var(--crema); text-shadow:
+                0 0 30px rgba(248,238,210,0.2),
+                0 0 60px rgba(0,0,0,0.9);">
+            PORTFOLIO
+          </h2>
+          <div class="headline-bar-red"></div>
+        </div>
+
+        <p class="text-[15px] leading-relaxed font-light max-w-3xl mx-auto mb-16"
+           style="color: var(--text-soft);">
+          Explora mi trabajo y descubre la
+          <span class="relative font-semibold inline-block align-baseline"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(224,0,0,0.4),
+                  0 0 40px rgba(0,0,0,1);">
+            <span class="underline decoration-[rgba(224,0,0,0.6)] underline-offset-[6px] decoration-2">
+              calidad profesional
+            </span>
+          </span>
+          que puedo aportar a tus proyectos
+        </p>
+
+        <!-- ====== FORMATO LARGO ====== -->
+        <div class="mb-14 text-left">
+          <div class="section-headline mb-8 text-left inline-block">
+            <h3 class="title-font text-3xl sm:text-4xl font-semibold leading-[1]"
+                style="color: var(--crema); text-shadow:
+                  0 0 30px rgba(248,238,210,0.2),
+                  0 0 60px rgba(0,0,0,0.9);">
+              Formato Largo
+            </h3>
+            <div class="headline-bar-red"></div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8 text-left">
+
+            <!-- VIDEO 1 -->
+            <div class="portfolio-card max-w-full">
+              <span class="portfolio-dot"></span>
+              <div class="w-full aspect-video bg-black/60 overflow-hidden rounded-t-[0.75rem]">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/zKmx-gL_po8?start=717"
+                  title="Formato largo 1"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="portfolio-bottom rounded-b-[0.75rem]">
+                <h4 class="text-lg font-semibold leading-tight mb-2"
+                    style="color: var(--crema); text-shadow:
+                      0 0 20px rgba(248,238,210,0.25),
+                      0 0 40px rgba(0,0,0,1);">
+                  MI HISTORIA
+                </h4>
+                <p class="text-sm leading-relaxed"
+                   style="color: var(--text-soft);">
+                  Edición profesional con transiciones fluidas, ritmo emocional
+                  y corrección de color avanzada.
+                </p>
+              </div>
+            </div>
+
+            <!-- VIDEO 2 -->
+            <div class="portfolio-card max-w-full">
+              <span class="portfolio-dot"></span>
+              <div class="w-full aspect-video bg-black/60 overflow-hidden rounded-t-[0.75rem]">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/tQRGM20bmF8"
+                  title="Formato largo 2"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="portfolio-bottom rounded-b-[0.75rem]">
+                <h4 class="text-lg font-semibold leading-tight mb-2"
+                    style="color: var(--crema); text-shadow:
+                      0 0 20px rgba(248,238,210,0.25),
+                      0 0 40px rgba(0,0,0,1);">
+                  Motion Graphics
+                </h4>
+                <p class="text-sm leading-relaxed"
+                   style="color: var(--text-soft);">
+                  Animaciones dinámicas, inserciones visuales y efectos
+                  para destacar tu contenido y tu marca.
+                </p>
+              </div>
+            </div>
+
+            <!-- VIDEO 3 -->
+            <div class="portfolio-card max-w-full">
+              <span class="portfolio-dot"></span>
+              <div class="w-full aspect-video bg-black/60 overflow-hidden rounded-t-[0.75rem]">
+                <iframe
+                  class="w-full h-full"
+                  src="https://www.youtube.com/embed/GxCLGJgITIk"
+                  title="Formato largo 3"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="portfolio-bottom rounded-b-[0.75rem]">
+                <h4 class="text-lg font-semibold leading-tight mb-2"
+                    style="color: var(--crema); text-shadow:
+                      0 0 20px rgba(248,238,210,0.25),
+                      0 0 40px rgba(0,0,0,1);">
+                  Animaciones
+                </h4>
+                <p class="text-sm leading-relaxed"
+                   style="color: var(--text-soft);">
+                  Animación, gráficos en pantalla y corrección de color profesional
+                  pensada para darle vida a tu proyecto.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+<!-- ====== FORMATO CORTO (CARRUSEL) ====== -->
+<div class="text-left">
+  <div class="section-headline mb-8 text-left inline-block">
+    <h3 class="title-font text-3xl sm:text-4xl font-semibold leading-[1]"
+        style="color: var(--crema); text-shadow:
+          0 0 30px rgba(248,238,210,0.2),
+          0 0 60px rgba(0,0,0,0.9);">
+      Formato Corto
+    </h3>
+    <div class="headline-bar-red"></div>
+  </div>
+
+  <div class="shorts-carousel-wrapper">
+
+    <!-- Fade izquierda -->
+    <div class="shorts-fade-left hidden md:block"></div>
+
+    <!-- Fade derecha -->
+    <div class="shorts-fade-right hidden md:block"></div>
+
+    <!-- Botón Izquierda -->
+    <button
+      class="shorts-nav-btn shorts-btn-left hidden md:flex"
+      onclick="scrollShorts(-1)"
+      aria-label="Anterior">
+      ‹
+    </button>
+
+    <!-- Botón Derecha -->
+    <button
+      class="shorts-nav-btn shorts-btn-right hidden md:flex"
+      onclick="scrollShorts(1)"
+      aria-label="Siguiente">
+      ›
+    </button>
+
+    <!-- Track scrolleable -->
+    <div id="shortsTrack" class="shorts-track">
+
+      <!-- CARD SHORT 1 -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <!-- VIDEO sin header flotante -->
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/HYaVfcrlzvk?rel=0"
+            title="Short 1"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Short 1
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Clip vertical reciente.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD SHORT 2 -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/iSf9sDDSn1w?rel=0"
+            title="Short 2"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Short 2
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Hook fuerte y ritmo agresivo.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD SHORT 3 -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/vUJTELeraF4?rel=0"
+            title="Short 3"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Short 3
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Subtítulos dinámicos y delivery directo.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD SHORT 4 -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/FXvo1Kams3o?rel=0"
+            title="Short 4"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Short 4
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Mensaje directo con llamado a la acción.
+          </p>
+        </div>
+      </div>
+
+      <!-- CARD SHORT 5 -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/zBNiqapX6z4?rel=0"
+            title="Short 5"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Short 5
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Contenido vertical con identidad clara.
+          </p>
+        </div>
+      </div>
+
+      <!-- TUS SHORTS ANTERIORES -->
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/nS8s-pqbONU?rel=0"
+            title="Reclutamiento Clippers"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Reel / Storytelling
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Hook inicial fuerte, subtítulos dinámicos
+            y pacing agresivo pensado para retención.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/PYPS7ag6GII?rel=0"
+            title="Reel Promo / CTA"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Conversión / CTA
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Mensaje directo con llamado a la acción.
+            Branding claro y delivery rápido.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/k9cDJ5hxTok?rel=0"
+            title="Intensidad Visual"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Intensidad Visual
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Corte al beat, expresiones, zooms y detalles
+            que mantienen la atención sin soltar.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/ZPzp3aIOj2E?rel=0"
+            title="Marca Personal"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Marca Personal
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Contenido vertical con identidad clara
+            y color grading consistente.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-card flex-shrink-0">
+        <span class="portfolio-dot"></span>
+
+        <div class="w-full bg-black/60 rounded-t-[0.75rem]" style="aspect-ratio:9/16;">
+          <iframe
+            class="w-full h-full rounded-t-[0.75rem]"
+            src="https://www.youtube.com/embed/ggfvM1bBovI?rel=0"
+            title="Storytelling vertical"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="portfolio-bottom rounded-b-[0.75rem]">
+          <h4 class="text-base font-semibold leading-tight mb-2"
+              style="color: var(--crema); text-shadow:
+                0 0 20px rgba(248,238,210,0.25),
+                0 0 40px rgba(0,0,0,1);">
+            Reel / Storytelling
+          </h4>
+          <p class="text-sm leading-relaxed"
+             style="color: var(--text-soft);">
+            Hook inicial fuerte, subtítulos dinámicos
+            y pacing agresivo pensado para retención.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /shortsTrack -->
+  </div><!-- /shorts-carousel-wrapper -->
+</div>
+
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="py-20"
+             style="border-top:1px solid rgba(224,0,0,0.25);">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+
+        <div class="section-headline mb-4">
+          <h2 class="title-font text-4xl sm:text-5xl font-semibold leading-[1]"
+              style="color: var(--crema); text-shadow:
+                0 0 30px rgba(248,238,210,0.2),
+                0 0 60px rgba(0,0,0,0.9);">
+            Testimonios
+          </h2>
+          <div class="headline-bar-red"></div>
+        </div>
+
+        <p class="text-[15px] leading-relaxed font-light max-w-3xl mx-auto mb-16"
+           style="color: var(--text-soft);">
+          Lo que dicen mis clientes sobre mi
+          <span class="relative font-semibold inline-block align-baseline"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(224,0,0,0.4),
+                  0 0 40px rgba(0,0,0,1);">
+            <span class="underline decoration-[rgba(224,0,0,0.6)] underline-offset-[6px] decoration-2">
+              trabajo profesional
+            </span>
+          </span>
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6 text-left">
+
+          <!-- Victor Heras -->
+          <div class="testimonial-card">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="avatar-circle">
+                <img src="foto victor heras.png" alt="Victor Heras" />
+              </div>
+              <div class="flex flex-col">
+                <div class="flex flex-col">
+                  <span class="text-base font-semibold leading-tight"
+                        style="color: var(--crema); text-shadow:
+                          0 0 20px rgba(248,238,210,0.25),
+                          0 0 40px rgba(0,0,0,1);">
+                    Victor Heras
+                  </span>
+
+                  <div class="flex items-center flex-wrap gap-2 mt-1">
+                    <span class="subs-pill">
+                      <svg class="subs-icon"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span>97,6K subs</span>
+                    </span>
+
+                    <span class="stars-row">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[15px] leading-relaxed mb-6 italic"
+               style="color: var(--text-soft);">
+              "El trabajo de Ralph es extremadamente estético y prolijo.
+              Le das una idea y vuelve con algo mejor de lo que imaginabas.
+              Es alguien en quien confío creativamente."
+            </p>
+
+            <div class="flex items-center gap-2 text-[13px] pt-4 border-t"
+                 style="border-color:rgba(255,255,255,0.08); color:var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Proyecto verificado</span>
+            </div>
+          </div>
+
+          <!-- Liam Jacob -->
+          <div class="testimonial-card">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="avatar-circle">
+                <img src="foto de perfil oficial.jpg" alt="Liam Jacob" />
+              </div>
+              <div class="flex flex-col">
+                <div class="flex flex-col">
+                  <span class="text-base font-semibold leading-tight"
+                        style="color: var(--crema); text-shadow:
+                          0 0 20px rgba(248,238,210,0.25),
+                          0 0 40px rgba(0,0,0,1);">
+                    Liam Jacob
+                  </span>
+
+                  <div class="flex items-center flex-wrap gap-2 mt-1">
+                    <span class="subs-pill">
+                      <svg class="subs-icon"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span>86,8K subs</span>
+                    </span>
+
+                    <span class="stars-row">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[15px] leading-relaxed mb-6 italic"
+               style="color: var(--text-soft);">
+              "Recomiendo ampliamente a mi amigo Raldy por trabajar de forma profesional y comprometida,
+              quedan poquísimos editores de video que realmente están comprometidos,
+              sigan querer aprendiendo y que sean unos cracks.
+              Raldy es uno de esos pocos, vale la pena cada trabajo con el."
+            </p>
+
+            <div class="flex items-center gap-2 text-[13px] pt-4 border-t"
+                 style="border-color:rgba(255,255,255,0.08); color:var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Proyecto verificado</span>
+            </div>
+          </div>
+
+          <!-- Media10 -->
+          <div class="testimonial-card">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="avatar-circle">
+                <img
+                  src="Media 10.jpg"
+                  alt="Media10"
+                  style="object-fit: contain; background-color:#1a1a1a; transform: scale(1);"
+                />
+              </div>
+              <div class="flex flex-col">
+                <div class="flex flex-col">
+                  <span class="text-base font-semibold leading-tight"
+                        style="color: var(--crema); text-shadow:
+                          0 0 20px rgba(248,238,210,0.25),
+                          0 0 40px rgba(0,0,0,1);">
+                    Media10
+                  </span>
+
+                  <div class="flex items-center flex-wrap gap-2 mt-1">
+                    <span class="subs-pill">
+                      <svg class="subs-icon"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span>10,6K subs</span>
+                    </span>
+
+                    <span class="stars-row">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[15px] leading-relaxed mb-6 italic"
+               style="color: var(--text-soft);">
+              "Raldy estamos súper contentos de trabajar contigo, los últimos videos han sido una locura,
+              nuestros clientes aman los videos.
+              Súper satisfechos de tus trabajos bro, realmente eres profesional en el rubro."
+            </p>
+
+            <div class="flex items-center gap-2 text-[13px] pt-4 border-t"
+                 style="border-color:rgba(255,255,255,0.08); color:var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Proyecto verificado</span>
+            </div>
+          </div>
+
+          <!-- Carlos Delzo -->
+          <div class="testimonial-card">
+            <div class="flex items-start gap-4 mb-4">
+              <div class="avatar-circle">
+                <img
+                  src="Foto Carlos Delzo.png"
+                  alt="Carlos Delzo"
+                />
+              </div>
+              <div class="flex flex-col">
+                <div class="flex flex-col">
+                  <span class="text-base font-semibold leading-tight"
+                        style="color: var(--crema); text-shadow:
+                          0 0 20px rgba(248,238,210,0.25),
+                          0 0 40px rgba(0,0,0,1);">
+                    Carlos Delzo
+                  </span>
+
+                  <div class="flex items-center flex-wrap gap-2 mt-1">
+                    <span class="subs-pill">
+                      <svg class="subs-icon"
+                           viewBox="0 0 24 24"
+                           fill="none"
+                           stroke="currentColor"
+                           stroke-width="2"
+                           stroke-linecap="round"
+                           stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M4 21v-2a4 4 0 0 1 3-3.87" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                      <span>15,8K subs</span>
+                    </span>
+
+                    <span class="stars-row">★★★★★</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[15px] leading-relaxed mb-6 italic"
+               style="color: var(--text-soft);">
+              "Excelente servicio hermano, tu trabajo superó mis expectativas
+              y valió la pena la inversión. 100% recomendado!"
+            </p>
+
+            <div class="flex items-center gap-2 text-[13px] pt-4 border-t"
+                 style="border-color:rgba(255,255,255,0.08); color:var(--text-soft);">
+              <span class="inline-block w-2 h-2 rounded-full bg-green-500"
+                    style="box-shadow:0 0 8px #22c55e;"></span>
+              <span>Proyecto verificado</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-20"
+             style="border-top:1px solid rgba(224,0,0,0.25);">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <p class="section-label mb-3"
+           style="color: rgba(248,238,210,0.6);">
+          Contacto
+        </p>
+
+        <div class="section-headline mb-6">
+          <h2 class="title-font text-4xl font-semibold leading-[0.9] mb-4"
+              style="color: var(--crema); text-shadow:
+                0 0 30px rgba(248,238,210,0.2),
+                0 0 60px rgba(0,0,0,0.9);">
+            ¿Listo para subir tu nivel?
+          </h2>
+          <div class="headline-bar-red"></div>
+        </div>
+
+        <p class="text-base leading-relaxed mb-10 max-w-xl mx-auto"
+           style="color: var(--text-soft);">
+          Videoclip, reel, campaña, BTS o mini doc. Respondo rápido.
+        </p>
+
+        <!-- Contacto 3 tarjetas -->
+        <div class="contact-grid mb-12 text-left">
+
+          <!-- Instagram -->
+          <div class="contact-card">
+            <div class="contact-icon-wrap">
+              <!-- Icono Instagram -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   class="w-6 h-6">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+
+            <h3 class="text-lg font-semibold leading-tight mb-2 text-center"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Sígueme en Instagram
+            </h3>
+
+            <p class="text-sm leading-relaxed text-center mb-4"
+               style="color: var(--text-soft);">
+              Para ver mi trabajo diario y behind the scenes
+            </p>
+
+            <a href="https://instagram.com/ralph.visualz" target="_blank"
+               class="inline-flex items-center gap-1 text-sm font-medium"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              @ralph.visualz
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4"
+                   fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M14 3h7m0 0v7m0-7L10 14m-1-4H3v11h11v-6" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-card">
+            <div class="contact-icon-wrap">
+              <!-- Icono Mail -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   class="w-6 h-6">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="M22 6l-10 7L2 6"></path>
+              </svg>
+            </div>
+
+            <h3 class="text-lg font-semibold leading-tight mb-2 text-center"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Envíame un Email
+            </h3>
+
+            <p class="text-sm leading-relaxed text-center mb-4"
+               style="color: var(--text-soft);">
+              Para consultas profesionales y colaboraciones
+            </p>
+
+            <a href="mailto:ralph.visualz@gmail.com"
+               class="inline-flex items-center gap-1 text-sm font-medium"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              ralph.visualz@gmail.com
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4"
+                   fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M14 3h7m0 0v7m0-7L10 14m-1-4H3v11h11v-6" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Agenda / Reunión -->
+          <div class="contact-card">
+            <div class="contact-icon-wrap">
+              <!-- Icono calendario -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   class="w-6 h-6">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+
+            <h3 class="text-lg font-semibold leading-tight mb-2 text-center"
+                style="color: var(--crema); text-shadow:
+                  0 0 20px rgba(248,238,210,0.25),
+                  0 0 40px rgba(0,0,0,1);">
+              Agenda una Reunión
+            </h3>
+
+            <p class="text-sm leading-relaxed text-center mb-4"
+               style="color: var(--text-soft);">
+              Hablemos sobre tu próximo proyecto
+            </p>
+
+            <a href="#contacto"
+               class="inline-flex items-center gap-1 text-sm font-medium"
+               style="color: var(--crema); text-shadow:
+                 0 0 20px rgba(248,238,210,0.25),
+                 0 0 40px rgba(0,0,0,1);">
+              Reservar disponibilidad
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4"
+                   fill="none" viewBox="0 0 24 24"
+                   stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M14 3h7m0 0v7m0-7L10 14m-1-4H3v11h11v-6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+               <!-- BLOQUE INFO DIRECTA -->
+        <div class="panel text-left space-y-6 max-w-lg mx-auto p-8">
+          <p class="text-base leading-relaxed"
+             style="color: var(--text-soft);">
+            Si tienes una idea, una marca o un proyecto en mente, puedo ayudarte a transformarlo
+            en una pieza audiovisual con intención y estética profesional.
+          </p>
+          <p class="text-base leading-relaxed"
+             style="color: var(--crema);">
+            Escríbeme y te responderé en menos de 24 horas.
+          </p>
+          <a href="mailto:ralph.visualz@gmail.com" class="btn-primary inline-block mt-4">
+            Enviar mensaje
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-blur py-8 text-center text-sm mt-20">
+    <p style="color: var(--text-dim);">
+      © 2025 Ralph Visualz. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <!-- Script para carrusel -->
+  <script>
+    function scrollShorts(direction) {
+      const track = document.getElementById('shortsTrack');
+      const scrollAmount = 350;
+      track.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
